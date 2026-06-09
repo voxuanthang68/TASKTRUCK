@@ -1,4 +1,6 @@
 const User = require('../models/User');
+const Department = require('../models/Department');
+const mongoose = require('mongoose');
 const AppError = require('../utils/AppError');
 const { getPaginationInfo } = require('../utils/pagination');
 
@@ -29,6 +31,48 @@ exports.getUsers = async (req, res, next) => {
       success: true,
       data: { users },
       pagination: getPaginationInfo(total, page, limit)
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Tạo user (admin)
+exports.createUser = async (req, res, next) => {
+  try {
+    const { fullName, email, password, role = 'employee', department, position, phone } = req.body;
+
+    if (!fullName || !email || !password) {
+      return next(new AppError('Vui lòng cung cấp họ tên, email và mật khẩu', 400));
+    }
+
+    // Kiểm tra email tồn tại
+    const exists = await User.findOne({ email });
+    if (exists) {
+      return next(new AppError('Email đã được sử dụng', 400));
+    }
+
+    // Validate department if provided
+    let departmentId = undefined;
+    if (department) {
+      if (!mongoose.Types.ObjectId.isValid(department)) {
+        return next(new AppError('Department ID không hợp lệ', 400));
+      }
+      const dept = await Department.findById(department);
+      if (!dept) {
+        return next(new AppError('Phòng ban không tồn tại', 400));
+      }
+      departmentId = dept._id;
+    }
+
+    const user = await User.create({ fullName, email, password, role, department: departmentId || null, position, phone });
+
+    // Nếu có department, update user reference handled by create
+
+    res.status(201).json({
+      success: true,
+      message: 'Tạo người dùng thành công',
+      data: { user }
     });
   } catch (error) {
     next(error);

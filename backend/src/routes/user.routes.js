@@ -11,6 +11,9 @@ router.put('/:id/avatar', upload.single('avatar'), userController.uploadAvatar);
 router.get('/:id', userController.getUser);
 router.put('/:id', userController.updateUser);
 
+// Admin only - create user
+router.post('/', roleGuard('admin'), userController.createUser);
+
 // Admin & Manager
 router.get('/', roleGuard('admin', 'manager'), userController.getUsers);
 
