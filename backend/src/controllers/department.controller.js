@@ -61,6 +61,15 @@ exports.getDepartment = async (req, res, next) => {
 exports.updateDepartment = async (req, res, next) => {
   try {
     const { name, description, manager } = req.body;
+
+    // Lấy department cũ để so sánh manager trước khi cập nhật
+    const oldDepartment = await Department.findById(req.params.id);
+    if (!oldDepartment) {
+      return next(new AppError('Không tìm thấy phòng ban', 404));
+    }
+
+    const oldManagerId = oldDepartment.manager ? oldDepartment.manager.toString() : null;
+
     const department = await Department.findByIdAndUpdate(
       req.params.id,
       { name, description, manager },
@@ -69,6 +78,22 @@ exports.updateDepartment = async (req, res, next) => {
 
     if (!department) {
       return next(new AppError('Không tìm thấy phòng ban', 404));
+    }
+
+    // Nếu manager thay đổi, cập nhật trường `department` trên user tương ứng
+    try {
+      // Nếu có old manager khác với manager mới -> unset department cho old manager
+      if (oldManagerId && (!manager || oldManagerId !== manager)) {
+        await User.findByIdAndUpdate(oldManagerId, { department: null });
+      }
+
+      // Nếu có manager mới, cập nhật field department cho user đó
+      if (manager) {
+        await User.findByIdAndUpdate(manager, { department: department._id });
+      }
+    } catch (e) {
+      // Không block khi cập nhật user thất bại, chỉ log
+      console.error('Failed to sync manager department on users', e);
     }
 
     res.json({
