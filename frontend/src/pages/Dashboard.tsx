@@ -43,7 +43,7 @@ const Dashboard: React.FC = () => {
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <Card bordered={false} style={{ borderRadius: 12 }}>
-            <Statistic title="Công Việc Quá Hạn" value={stats?.overdueTasks} valueStyle={{ color: '#ef4444' }} prefix={<AlertTriangle size={20} style={{ marginRight: 8, color: '#ef4444' }} />} />
+            <Statistic title="Công Việc Quá Hạn" value={stats?.overdueTasks} styles={{ value: { color: '#ef4444' } as any }} prefix={<AlertTriangle size={20} style={{ marginRight: 8, color: '#ef4444' }} />} />
           </Card>
         </Col>
         <Col xs={24} sm={12} lg={6}>

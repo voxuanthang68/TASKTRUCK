@@ -13,6 +13,10 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import ProjectList from './pages/ProjectList';
 import KanbanBoard from './pages/KanbanBoard';
+import Departments from './pages/Departments';
+import Users from './pages/Users';
+import DepartmentDetail from './pages/DepartmentDetail';
+import UserDetail from './pages/UserDetail';
 
 // Protect route wrapper
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -58,6 +62,10 @@ function App() {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/projects" element={<ProtectedRoute><ProjectList /></ProtectedRoute>} />
             <Route path="/projects/:id/board" element={<ProtectedRoute><KanbanBoard /></ProtectedRoute>} />
+            <Route path="/departments" element={<ProtectedRoute><Departments /></ProtectedRoute>} />
+            <Route path="/departments/:id" element={<ProtectedRoute><DepartmentDetail /></ProtectedRoute>} />
+            <Route path="/users" element={<ProtectedRoute><Users /></ProtectedRoute>} />
+            <Route path="/users/:id" element={<ProtectedRoute><UserDetail /></ProtectedRoute>} />
             
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

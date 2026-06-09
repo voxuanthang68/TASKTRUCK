@@ -85,7 +85,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
 
             <Dropdown menu={userMenu} placement="bottomRight" arrow>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '4px 8px', borderRadius: 6, transition: 'background 0.2s' }} className="hover-bg">
-                <Avatar src={user?.avatar}>{user?.fullName?.charAt(0)}</Avatar>
+                <Avatar src={user?.avatar || undefined}>{user?.fullName?.charAt(0)}</Avatar>
                 {!isSidebarCollapsed && (
                   <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
                     <span style={{ fontWeight: 600, fontSize: 14 }}>{user?.fullName}</span>
